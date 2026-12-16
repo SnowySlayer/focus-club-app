@@ -1,0 +1,22 @@
+{
+  "name": "focus-club",
+  "productName": "focus club",
+  "version": "1.0.0",
+  "description": "jess's focus club, as a small window that stays on top",
+  "main": "main.js",
+  "author": "jess",
+  "license": "UNLICENSED",
+  "scripts": { "start": "electron .", "dist": "electron-builder --mac zip --win nsis --publish never" },
+  "devDependencies": { "electron": "39.2.7", "electron-builder": "26.0.12" },
+  "build": {
+    "appId": "app.focusclub.widget",
+    "productName": "focus club",
+    "artifactName": "focus-club-${os}-${arch}.${ext}",
+    "compression": "maximum",
+    "files": ["main.js", "preload.js", "package.json"],
+    "electronLanguages": ["en", "en-GB", "en-US"],
+    "mac": { "category": "public.app-category.productivity", "target": [{ "target": "zip", "arch": ["arm64"] }], "icon": "build/icon.png", "identity": null },
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "build/icon.png", "signAndEditExecutable": false },
+    "nsis": { "oneClick": true, "perMachine": false, "shortcutName": "focus club", "artifactName": "focus-club-setup.${ext}" }
+  }
+}
