@@ -1,6 +1,8 @@
-# Builds the app and publishes a GitHub release when a version tag (v1.2.3) is pushed.
+# Builds the app and publishes a GitHub release: press "Run workflow" in the Actions tab (Jess approved 18 Dec),
+# or push a version tag. The version comes from package.json; publishing a version that already exists fails safely.
 name: release
 on:
+  workflow_dispatch:
   push:
     tags: ["v*"]
 permissions:
@@ -18,6 +20,7 @@ jobs:
       - name: publish
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          gh release create "$GITHUB_REF_NAME" --title "focus club ${GITHUB_REF_NAME#v}" --latest \
+          V="v$(node -p "require('./package.json').version")"
+          gh release create "$V" --target "$GITHUB_SHA" --title "focus club ${V#v}" --latest \
             --notes "Window fixes: remembers the size you drag it to (widget and full view), doesn't jump when you go in or out of a room, leaves full screen alone, brings a minimised window back properly, stays on screen. Right-click > Reset window size." \
             dist/focus-club-mac-apple-silicon.zip dist/focus-club-mac-intel.zip dist/focus-club-setup.exe
