@@ -1,0 +1,23 @@
+# Builds the app and publishes a GitHub release when a version tag (v1.2.3) is pushed.
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo apt-get update && sudo apt-get install -y nsis
+      - run: npm ci
+      - run: bash build.sh
+      - name: publish
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release create "$GITHUB_REF_NAME" --title "focus club ${GITHUB_REF_NAME#v}" --latest \
+            --notes "Window fixes: remembers the size you drag it to (widget and full view), doesn't jump when you go in or out of a room, leaves full screen alone, brings a minimised window back properly, stays on screen. Right-click > Reset window size." \
+            dist/focus-club-mac-apple-silicon.zip dist/focus-club-mac-intel.zip dist/focus-club-setup.exe
